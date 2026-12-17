@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Noemi Martin Claudio Provvidenti — Tradutora e intérprete de Libras</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,480;6..72,560;6..72,640&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1c1915;
+      --muted: #5c564c;
+      --pine: #1a3c36;
+      --pine-soft: #2f5c54;
+      --line: #d8d0c4;
+      --paper: #f6f3ed;
+      --band: #e7efe9;
+      --rule: #1a3c36;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #ddd6cb;
+      color: var(--ink);
+      font-family: "Source Sans 3", "Segoe UI", sans-serif;
+      font-size: 10.4pt;
+      line-height: 1.38;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .sheet {
+      width: 210mm;
+      height: 297mm;
+      margin: 10px auto;
+      background: var(--paper);
+      position: relative;
+      overflow: hidden;
+      padding: 11.5mm 13mm 12mm;
+    }
+
+    .sheet::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 5.5mm;
+      background: var(--pine);
+    }
+
+    .kicker {
+      margin: 0;
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--pine-soft);
+    }
+
+    h1 {
+      margin: 1.5mm 0 0;
+      font-family: Newsreader, "Palatino Linotype", Georgia, serif;
+      font-weight: 560;
+      font-size: 23.5pt;
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+      color: var(--pine);
+    }
+
+    .role {
+      margin: 2.2mm 0 0;
+      font-family: Newsreader, Georgia, serif;
+      font-size: 13pt;
+      font-weight: 480;
+      color: var(--ink);
+    }
+
+    .facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.6mm 0;
+      margin: 3mm 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .facts li {
+      font-size: 8.7pt;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--pine);
+    }
+
+    .facts li + li::before {
+      content: "·";
+      margin: 0 2.2mm;
+      color: var(--pine-soft);
+      font-weight: 400;
+    }
+
+    .contacts {
+      margin: 3.2mm 0 0;
+      padding-top: 2.6mm;
+      border-top: 0.3mm solid var(--line);
+      font-size: 8.7pt;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .contacts strong { color: var(--ink); font-weight: 600; }
+
+    .contacts a:hover { text-decoration: underline; }
+
+    h2 {
+      margin: 4.2mm 0 1.8mm;
+      font-size: 8.3pt;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--pine);
+    }
+
+    h2::after {
+      content: "";
+      display: block;
+      width: 18mm;
+      height: 0.45mm;
+      margin-top: 1.1mm;
+      background: var(--pine);
+    }
+
+    .profile p {
+      margin: 0 0 1.5mm;
+    }
+
+    .profile p:last-child { margin-bottom: 0; }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 4.2mm;
+    }
+
+    .grid-3 h3,
+    .block h3,
+    .segment h3 {
+      margin: 0 0 1.1mm;
+      font-size: 10pt;
+      font-weight: 700;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--pine);
+    }
+
+    .grid-3 h3::after,
+    .block h3::after,
+    .segment h3::after { display: none; }
+
+    ul {
+      margin: 0;
+      padding: 0 0 0 3.4mm;
+    }
+
+    li { margin: 0 0 0.7mm; }
+    li:last-child { margin-bottom: 0; }
+
+    .job {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 4mm;
+    }
+
+    .job .where {
+      font-weight: 700;
+      font-size: 11.2pt;
+      color: var(--ink);
+    }
+
+    .when {
+      flex: none;
+      font-size: 8.6pt;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--pine-soft);
+      white-space: nowrap;
+    }
+
+    .meta {
+      margin: 0.3mm 0 1.4mm;
+      font-size: 9.5pt;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    .lead {
+      margin: 0 0 1.6mm;
+    }
+
+    .companies {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.3mm;
+      margin: 1.6mm 0 1.8mm;
+      padding: 0;
+      list-style: none;
+    }
+
+    .companies li {
+      margin: 0;
+      padding: 0.7mm 2.1mm;
+      background: var(--band);
+      color: var(--pine);
+      font-size: 8.5pt;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 6mm;
+      margin-top: 1mm;
+    }
+
+    .note {
+      margin: 2mm 0 0;
+      font-size: 9.6pt;
+    }
+
+    .segments {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4.5mm 6mm;
+    }
+
+    .segment.wide { grid-column: 1 / -1; }
+
+    .segment ul li { margin-bottom: 0.85mm; }
+
+    .edu {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .edu li {
+      display: grid;
+      grid-template-columns: 28mm 1fr;
+      gap: 2.5mm;
+      margin: 0 0 1.7mm;
+      padding: 0;
+    }
+
+    .edu .year {
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--pine-soft);
+      padding-top: 0.4mm;
+    }
+
+    .edu strong { font-weight: 700; }
+
+    .edu span.detail {
+      display: block;
+      color: var(--muted);
+      font-size: 9.4pt;
+    }
+
+    .certs p { margin: 0 0 1.6mm; }
+    .certs p:last-child { margin: 0; }
+
+    .bottom {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 6mm;
+    }
+
+    .langs {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .langs li {
+      margin: 0 0 0.8mm;
+    }
+
+    .foot {
+      position: absolute;
+      left: 13mm;
+      right: 13mm;
+      bottom: 6mm;
+      display: flex;
+      justify-content: space-between;
+      border-top: 0.25mm solid var(--line);
+      padding-top: 1.6mm;
+      font-size: 7.8pt;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .run {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 1mm;
+      padding-bottom: 2mm;
+      border-bottom: 0.35mm solid var(--pine);
+      font-size: 8.5pt;
+    }
+
+    .run strong {
+      font-family: Newsreader, Georgia, serif;
+      font-size: 11.5pt;
+      font-weight: 560;
+      color: var(--pine);
+    }
+
+    @media print {
+      html, body { background: white; }
+      .sheet {
+        margin: 0;
+        page-break-after: always;
+        break-after: page;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .sheet:last-child { page-break-after: auto; }
+    }
+
+    @page { size: A4; margin: 0; }
+  </style>
+</head>
+<body>
+
+  <article class="sheet">
+    <p class="kicker">Currículo profissional</p>
+    <h1>Noemi Martin Claudio Provvidenti</h1>
+    <p class="role">Tradutora e intérprete de Libras</p>
+    <ul class="facts">
+      <li>Atuação desde 1995</li>
+      <li>PROLIBRAS 2006</li>
+      <li>Responsável técnica da Inclusiva</li>
+    </ul>
+    <p class="contacts">
+      Indaiatuba, SP · <a href="tel:+5511979631676">(11) 97963-1676</a> ·
+      <a href="mailto:nprovvidenti@gmail.com">nprovvidenti@gmail.com</a><br>
+      <a href="https://www.linkedin.com/in/noemi-provvidenti">linkedin.com/in/noemi-provvidenti</a>
+      · <a href="http://lattes.cnpq.br/4217767374439145">lattes.cnpq.br/4217767374439145</a><br>
+      <a href="https://site-inclusiva.vercel.app">site-inclusiva.vercel.app</a>
+      · <a href="https://www.instagram.com/inclusiva_treinamento">@inclusiva_treinamento</a>
+      · <a href="https://tradincl.my.canva.site/noemi-provvidenti">Portfólio</a>
+    </p>
+
+    <h2>Perfil</h2>
+    <div class="profile">
+      <p>Tradutora e intérprete de Libras desde 1995 e responsável técnica da Inclusiva — Processos e Treinamentos. Certificada pelo PROLIBRAS (MEC/INEP–UFSC, 2006) em tradução e interpretação da Libras/Língua Portuguesa/Libras. Atua em educação, empresas, justiça, poder legislativo, cultura e administração pública, no presencial e no remoto, em São Paulo e em outros estados.</p>
+      <p>O trabalho se apoia em preparação do conteúdo, interpretação nos dois sentidos e atenção ao que a pessoa surda precisa receber. Em atividade longa, atua em equipe, com revezamento e conferência de sentido. Traduz vídeo com janela de Libras e separa, na contratação, a interpretação ao vivo da tradução gravada. Inglês avançado, com tradução Inglês–Libras em eventos educacionais e corporativos.</p>
+      <p>A vivência corporativa acompanha o ofício. De 1998 a 2025, trabalhou como analista, especialista e em coordenação em grandes empresas de alimentos, bebidas, varejo, indústria e bens de consumo. Essa leitura de pauta, prazo, relatório e vocabulário de gestão qualifica a interpretação em treinamentos, reuniões e programas empresariais, no mesmo padrão exigido em aula, plenário ou audiência.</p>
+    </div>
+
+    <h2>Competências</h2>
+    <div class="grid-3">
+      <div>
+        <h3>Tradução e interpretação</h3>
+        <ul>
+          <li>Libras e português, nos dois sentidos, ao vivo e em vídeo</li>
+          <li>Inglês–Libras em eventos educacionais e corporativos</li>
+          <li>Estudo prévio de tema, nomes e termos técnicos</li>
+          <li>Revisão do sinal e alinhamento entre intérpretes, preservando o estilo quando o sentido está certo</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Acessibilidade comunicacional</h3>
+        <ul>
+          <li>Orientação sobre material prévio, tempo, enquadramento e revezamento</li>
+          <li>Diferença entre interpretação ao vivo e tradução gravada</li>
+          <li>Mediação em ambientes mistos, surdos e ouvintes</li>
+          <li>Legislação da Libras e do intérprete, educação inclusiva e políticas de acessibilidade aplicadas à conduta profissional</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Condução do trabalho</h3>
+        <ul>
+          <li>Equipe, divisão de turno e conferência de sentido</li>
+          <li>Relatório com data, local, duração e escopo</li>
+          <li>Proposta, registro e organização da pauta</li>
+          <li>Microsoft Word e Excel em nível avançado</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Experiência em Libras</h2>
+    <div class="job">
+      <div class="where">Inclusiva — Processos e Treinamentos</div>
+      <div class="when">1995 – atual</div>
+    </div>
+    <p class="meta">Tradutora e intérprete de Libras · Responsável técnica · São Paulo e outros estados</p>
+    <p class="lead">A Inclusiva organiza o atendimento, o estudo prévio do conteúdo e o registro dos trabalhos para escolas, universidades, órgãos públicos e empresas.</p>
+    <ul>
+      <li>Interpretação em aula, formação de professores, reunião, congresso, palestra, sessão e atividade cultural.</li>
+      <li>Combinação de termos antes da atuação, para a mesma informação circular do início ao fim.</li>
+      <li>Tradução de videoaula, vídeo institucional e campanha: pesquisa, gravação da janela de Libras e revisão antes da entrega.</li>
+      <li>Interpretação remota em lives, reuniões e webinars, com preparo de imagem e áudio.</li>
+      <li>Orientação a quem contrata sobre formato acessível, prazo de preparação e revezamento em atividade longa.</li>
+    </ul>
+
+    <footer class="foot">
+      <span>Noemi Martin Claudio Provvidenti · Tradutora e intérprete de Libras</span>
+      <span>1 / 3</span>
+    </footer>
+  </article>
+
+  <article class="sheet">
+    <div class="run">
+      <strong>Noemi Martin Claudio Provvidenti</strong>
+      <span>Tradutora e intérprete de Libras</span>
+    </div>
+
+    <h2>Experiência em Libras</h2>
+    <div class="job">
+      <div class="where">Alfabetização e comunicação em Libras</div>
+      <div class="when">1993 – 2000</div>
+    </div>
+    <p class="lead">Sete anos de trabalho voluntário direto com pessoas surdas, em alfabetização e comunicação. Essa prática é a raiz da fluência, anterior à certificação nacional de 2006. Em 1998, interpretação para pessoa com deficiência visual e auditiva, quando a Libras sozinha não bastava.</p>
+
+    <h2>Vivência corporativa</h2>
+    <div class="job">
+      <div class="where">Analista, especialista e coordenação</div>
+      <div class="when">1998 – 2025</div>
+    </div>
+    <ul class="companies">
+      <li>Sadia/BRF</li>
+      <li>Leão Alimentos e Bebidas (Coca-Cola)</li>
+      <li>GPA</li>
+      <li>Phinia</li>
+      <li>Natura &amp; Co</li>
+      <li>Avon</li>
+      <li>Savencia</li>
+    </ul>
+    <p class="lead">Planejamento, coordenação de pessoas, relatório, controle de prazo, reunião de alinhamento e padronização de procedimento. A graduação em Tecnologia em Logística (FATEC-SP), a pós-graduação em Gestão Empresarial e Inteligência Competitiva e o MBA em Análise de Dados acompanham essa leitura de operação, informação e decisão.</p>
+    <p class="lead">Na interpretação, essa vivência aparece na familiaridade com a pauta empresarial, com o vocabulário de gestão e com o ritmo de reunião e de treinamento. Também organiza a prestação de serviço da Inclusiva: proposta, registro e relatório.</p>
+
+    <h2>Atuação por segmento</h2>
+    <div class="segments">
+      <div class="segment">
+        <h3>Empresas e eventos</h3>
+        <ul>
+          <li>Banco BV — palestra com Leandro Karnal e programa de desenvolvimento com a Consultoria Eleve.</li>
+          <li>Sebrae — treinamentos, palestras e o Startup Day em Indaiatuba (2026).</li>
+          <li>EXPOPRINT Latin America — feira internacional.</li>
+          <li>Summit IA na Educação — interpretação em evento de tecnologia e educação.</li>
+        </ul>
+      </div>
+      <div class="segment">
+        <h3>Justiça, legislativo e gestão pública</h3>
+        <ul>
+          <li>Tribunal de Contas do Estado de São Paulo — sessões plenárias e sessão solene.</li>
+          <li>TRT da 2ª Região — interpretação jurídica, incluindo o Pacto Ninguém se Cala (2025).</li>
+          <li>Defensoria Pública — Conselho de Direitos em Itapecerica da Serra (2025).</li>
+          <li>Câmara Municipal de Osasco e TV Câmara — sessões ordinárias, audiências públicas e sessões solenes (2025–2026).</li>
+          <li>Câmaras Municipais de Palhoça e de Itajubá — plenárias e atividades legislativas.</li>
+          <li>Prefeituras de Osasco e de Ribeirão Pires — eventos institucionais.</li>
+          <li>OAB Santa Catarina — eventos da Ordem.</li>
+        </ul>
+      </div>
+      <div class="segment wide">
+        <h3>Educação, cultura e comunidade surda</h3>
+        <ul>
+          <li>UNIFEI, Itajubá — eventos acadêmicos e institucionais.</li>
+          <li>Faculdade SESI-SP de Educação — formação continuada (2025). Insper — atividade acadêmica (2025). Faculdade de Direito da USP — seminário sobre o novo Código Civil (2025).</li>
+          <li>Secretaria Municipal da Pessoa com Deficiência de São Paulo — reunião de famílias na escola Anne Sullivan e cerimonial das Olimpíadas Estudantis e Inter CEUs (2025).</li>
+          <li>SESC — oficina de atores, leitura coletiva, contação de histórias e a vivência Avenida Paulista às Cegas, do Clube do Pedal (2025–2026).</li>
+          <li>Exposição Cartas à Memória — debate com acessibilidade em Libras, com Karen Montija (2026).</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <span>Noemi Martin Claudio Provvidenti · Tradutora e intérprete de Libras</span>
+      <span>2 / 3</span>
+    </footer>
+  </article>
+
+  <article class="sheet">
+    <div class="run">
+      <strong>Noemi Martin Claudio Provvidenti</strong>
+      <span>Tradutora e intérprete de Libras</span>
+    </div>
+
+    <h2>Formação</h2>
+    <ul class="edu">
+      <li>
+        <span class="year">2026 · 720 h</span>
+        <div>
+          <strong>Pós-graduação lato sensu em Formação para Tradutor e Intérprete de Libras.</strong> Faculdade Metropolitana.
+          <span class="detail">Gramática e repertório da Libras, escrita de sinais, legislação da Libras e do intérprete, educação inclusiva e adaptação para surdos, políticas de acessibilidade e práticas de tradução e interpretação.</span>
+        </div>
+      </li>
+      <li>
+        <span class="year">2026 · 720 h</span>
+        <div>
+          <strong>Especialização em Docência do Ensino Superior e Metodologias Ativas.</strong> Faculdade Metropolitana, concluída em 15/04/2026.
+          <span class="detail">Gestão da docência, aprendizagem e tecnologia, metodologias ativas, jogos educacionais, fundamentos da educação, diversidade, inclusão e direitos humanos.</span>
+        </div>
+      </li>
+      <li>
+        <span class="year">2025</span>
+        <div><strong>MBA em Análise de Dados.</strong> UniFatelos, Campinas. Organização da informação, relatório e recurso digital aplicados ao registro técnico e ao acompanhamento de atendimentos.</div>
+      </li>
+      <li>
+        <span class="year">2024</span>
+        <div><strong>Pós-graduação em Gestão Empresarial e Inteligência Competitiva.</strong> Faculdade Metropolitana. Leitura de contexto, priorização e decisão em equipe.</div>
+      </li>
+      <li>
+        <span class="year">2006</span>
+        <div><strong>Graduação em Tecnologia em Logística.</strong> Faculdade de Tecnologia do Estado de São Paulo (FATEC-SP).</div>
+      </li>
+      <li>
+        <span class="year">2026–2027</span>
+        <div><strong>Pós-graduação em Estratégia e Desenvolvimento de Soluções de IA.</strong> Faculdade Anhanguera, em andamento.</div>
+      </li>
+    </ul>
+
+    <div class="bottom">
+      <div>
+        <h2>Certificações em Libras</h2>
+        <div class="certs">
+          <p><strong>PROLIBRAS 2006</strong> — MEC/INEP e Universidade Federal de Santa Catarina. Proficiência em tradução e interpretação da Libras/Língua Portuguesa/Libras. Categoria: ouvintes fluentes em Libras, com escolaridade de nível superior. Prova objetiva 10,0; prova prática 7,10; aprovada.</p>
+          <p><strong>Tradutor Intérprete de Libras: Prática e Formação Profissional</strong> — UFSCar, Secretaria Geral de Educação a Distância, 30 h, nota 10,0, novembro de 2025. Formação do tradutor e intérprete, lugar do TILS na educação de surdos e produção de sentido no processo tradutório.</p>
+        </div>
+      </div>
+      <div>
+        <h2>Idiomas</h2>
+        <ul class="langs">
+          <li><strong>Português</strong> — nativo; leitura e escrita em uso profissional, inclusive em relatório e roteiro.</li>
+          <li><strong>Libras</strong> — fluente; tradução e interpretação nos dois sentidos.</li>
+          <li><strong>Inglês</strong> — avançado; tradução Inglês–Libras.</li>
+          <li><strong>Espanhol</strong> — intermediário.</li>
+        </ul>
+        <h2>Disponibilidade</h2>
+        <p class="lead">Residente em Indaiatuba/SP. Atuação presencial em São Paulo, deslocamento a serviço e interpretação remota. Prestação de serviços pela Inclusiva — Processos e Treinamentos.</p>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <span>Noemi Martin Claudio Provvidenti · Tradutora e intérprete de Libras</span>
+      <span>3 / 3</span>
+    </footer>
+  </article>
+
+</body>
+</html>
