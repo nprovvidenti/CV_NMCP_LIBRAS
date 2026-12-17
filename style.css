@@ -74,11 +74,33 @@ body {
 }
 
 .hero h1 {
-  font-size: clamp(1.75rem, 5vw, 2.75rem);
+  font-size: clamp(1.55rem, 3.6vw, 2.35rem);
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   text-transform: uppercase;
-  line-height: 1.1;
+  line-height: 1.12;
+  max-width: 16ch;
+}
+
+.side-title {
+  margin: 1.15rem 0 0.55rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.experience-body .styled-list,
+.experience-body .badge-grid {
+  margin-top: 0.75rem;
+}
+
+.experience-body .badge-grid + p,
+.experience-body .styled-list + p {
+  margin-top: 0.85rem;
+}
+
+.card p + p {
+  margin-top: 0.75rem;
 }
 
 .hero__role {
